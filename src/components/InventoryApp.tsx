@@ -3,8 +3,11 @@ import type { Product } from "../types/inventory";
 import { ProductForm } from "./ProductForm";
 import { ProductList } from "./ProductList";
 
-
 export function InventoryApp() {
+  const [editing, setEditing] = useState<Product | null>(null);
+  const [searchItem, setSearchItem] = useState<string>("");
+  const [itemCount, setItemCount] = useState<number>(0);
+
   const [productList, setProductList] = useState<Product[]>(() => {
     const data = localStorage.getItem("product");
     return data ? JSON.parse(data) : [];
@@ -14,19 +17,57 @@ export function InventoryApp() {
     localStorage.setItem("product", JSON.stringify(productList));
   }, [productList]);
 
-  const handlerAddProduc = (prod: Product) => {
-    setProductList((prev) => [...prev,prod]);
+  const handlerDeleteProduct = (id: string) => {
+    setProductList((prev) => prev.filter((p) => p.id !== id));
   };
 
-  const handlerDeleteProduct = (id:string)=>{
-    setProductList(prev=>prev.filter(p=>p.id!==id))
-  }
-  
+  useEffect(() => {
+    setItemCount(productList.length);
+  }, [productList]);
 
-  return(
-    <>
-    <ProductForm handlerAddProduct={handlerAddProduc}/>
-    <ProductList productList={productList} handlerDeleteProduct={handlerDeleteProduct} />
-    </>
-  )
+  const handlerEditItem = (product: Product) => {
+    setEditing(product);
+  };
+  const handlerSaveItem = (prod: Product) => {
+    const exists = productList.find((p) => p.id === prod.id);
+    if (exists) {
+      setProductList((prev) => prev.map((p) => (p.id === prod.id ? prod : p)));
+    } else {
+      setProductList((prev) => [...prev, prod]);
+    }
+    setEditing(null);
+  };
+
+  const filteredProducts = productList.filter((product) =>
+    product.name.toLowerCase().includes(searchItem.toLowerCase())
+  );
+
+  return (
+    <div className="inventory-app">
+      <header className="inventory-header">
+        <div>
+          <h1 className="app-title">Inventory Manager</h1>
+          <p className="app-subtitle">Organize products and stay on top of stock.</p>
+        </div>
+        <div className="inventory-actions">
+          <input
+            className="search-input"
+            type="text"
+            placeholder="Search product..."
+            value={searchItem}
+            onChange={(e) => setSearchItem(e.target.value)}
+          />
+          <p className="inventory-count">Items updated: {itemCount}</p>
+        </div>
+      </header>
+      <section className="inventory-body">
+        <ProductForm handlerSaveItem={handlerSaveItem} editing={editing} />
+        <ProductList
+          productList={filteredProducts}
+          handlerDeleteProduct={handlerDeleteProduct}
+          handlerEditItem={handlerEditItem}
+        />
+      </section>
+    </div>
+  );
 }

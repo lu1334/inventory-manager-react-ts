@@ -1,5 +1,5 @@
 export interface Product {
-  id: string; // Usaremos crypto.randomUUID() para IDs únicos
+  id: string; // Uses crypto.randomUUID() for unique IDs
   name: string;
   category: string;
   quantity: number;
