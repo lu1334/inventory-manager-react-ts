@@ -1,4 +1,6 @@
  Gestor de Inventario Simple
+ 
+ Demo :https://inventory-manager-react-ts.vercel.app/
 Este es un proyecto que he desarrollado para poner en práctica mis bases con React y TypeScript. Es una aplicación funcional para gestionar productos, pensada para ser ligera y fácil de usar.
 
 🛠️ ¿Qué hace la aplicación?
