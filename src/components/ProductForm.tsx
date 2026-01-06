@@ -82,7 +82,7 @@ export function ProductForm({ handlerSaveItem, editing }: PropSaveItem) {
           />
         </div>
         <button className="btn btn-save" type="submit">
-          {editing ? "Update" : "Save"}
+          {editing ? "Update" : "Add"}
         </button>
       </form>
     </>

@@ -2,12 +2,12 @@ import { useState, useEffect } from "react";
 import type { Product } from "../types/inventory";
 import { ProductForm } from "./ProductForm";
 import { ProductList } from "./ProductList";
+import { totalCalculator } from "../utils/totalCalculator";
+import { formatCurrency } from "../utils/formatters";
 
 export function InventoryApp() {
   const [editing, setEditing] = useState<Product | null>(null);
   const [searchItem, setSearchItem] = useState<string>("");
-  const [itemCount, setItemCount] = useState<number>(0);
-
   const [productList, setProductList] = useState<Product[]>(() => {
     const data = localStorage.getItem("product");
     return data ? JSON.parse(data) : [];
@@ -21,13 +21,12 @@ export function InventoryApp() {
     setProductList((prev) => prev.filter((p) => p.id !== id));
   };
 
-  useEffect(() => {
-    setItemCount(productList.length);
-  }, [productList]);
-
-  const handlerEditItem = (product: Product) => {
-    setEditing(product);
-  };
+  const handlerEditItem = (product:Product)=>{
+    setEditing(product)
+  }
+    const itemCount = productList.length;
+    const totalInventory = (totalCalculator(productList))
+   
   const handlerSaveItem = (prod: Product) => {
     const exists = productList.find((p) => p.id === prod.id);
     if (exists) {
@@ -58,6 +57,7 @@ export function InventoryApp() {
             onChange={(e) => setSearchItem(e.target.value)}
           />
           <p className="inventory-count">Items updated: {itemCount}</p>
+          <p className="inventory-total">Total inventory : {formatCurrency(totalInventory)}</p>
         </div>
       </header>
       <section className="inventory-body">

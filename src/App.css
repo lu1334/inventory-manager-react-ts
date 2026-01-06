@@ -89,6 +89,11 @@ body {
   font-weight: 600;
   color: #9aa1b5;
 }
+.inventory-total {
+  margin: 0;
+  font-weight: 600;
+  color: #43b51a;
+}
 
 .inventory-body {
   display: flex;
